@@ -1,70 +1,84 @@
-# Getting Started with Create React App
+# 📚 Book Crush
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Book Crush** is a React single-page application that helps romance readers discover new books through filtering and swiping — think **“Tinder for Romance Books.”**
 
-## Available Scripts
+Users can sign up or log in, filter books by detailed preferences (tropes, spice level, rating, etc.), swipe through recommendations, and save favorites to a personal **Want to Read** shelf.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Authentication**
+  - Email/password sign up and sign in using **Supabase Auth**
+  - Protected routes via an `AuthGate` wrapper
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Advanced Filtering**
+  - Filter by title, author, subgenre, page count, rating, spice level, and tropes
 
-### `npm test`
+- **Swiping Interface**
+  - Tinder-style card swiping powered by `react-tinder-card`
+  - Swipe right to add a book to your **Want to Read** list
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Want To Read Shelf**
+  - Per-user persisted list stored in Supabase
+  - Supports deletion and reloads on refresh
 
-### `npm run build`
+- **Autoplay Carousel**
+  - Decorative looping carousel of featured book covers on the dashboard
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Responsive UI**
+  - Modular CSS/SCSS per component and page
+  - Clean, centered layout with background imagery
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Tech Stack
 
-### `npm run eject`
+**Frontend**
+- React 18
+- TypeScript (`.tsx`)
+- `react-router-dom`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**UI / Animation**
+- `react-tinder-card`
+- `framer-motion`
+- `react-spring` / `@react-spring/web`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Backend / Database**
+- Supabase
+  - Authentication
+  - PostgREST endpoints
+  - Custom RPC functions
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Styling**
+- CSS + SCSS (Sass)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Build Tools**
+- Create React App (`react-scripts`)
+- `web-vitals`
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Architecture & Data Flow
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Routing**
+  - Routes are defined in `index.js`
+  - The landing route (`/`) is protected by `AuthGate`
 
-### Code Splitting
+- **Authentication**
+  - `useAuth` subscribes to Supabase auth state
+  - Unauthenticated users are redirected to `/login`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **Searching**
+  - The dashboard builds query parameters from user-selected filters
+  - Book data is fetched via Supabase PostgREST endpoints or a custom RPC
+  - Results are passed to the swiping screen via router state
 
-### Analyzing the Bundle Size
+- **Swiping**
+  - Books are displayed one card at a time using `react-tinder-card`
+  - Right swipes insert the book into the user’s `want_to_read` table
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- **Persistence**
+  - Saved books are tied to the authenticated user in Supabase
+  - The Want To Read shelf fetches and displays persisted data on load
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
