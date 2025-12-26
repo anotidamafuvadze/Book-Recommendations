@@ -1,4 +1,4 @@
-# 📚 Book Crush
+# Book Crush
 
 **Book Crush** is a React single-page application that helps romance readers discover new books through filtering and swiping — think **“Tinder for Romance Books.”**
 
